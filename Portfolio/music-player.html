@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player App - Anid Simnica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2D1B69, #6B3FA0, #9B6DFF);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .music-player {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .player-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .player-header h1 {
+            color: #FFD700;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .player-header p {
+            color: rgba(255,255,255,0.7);
+        }
+        .album-art {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFE44D);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .song-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .song-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .artist {
+            color: rgba(255,255,255,0.7);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFE44D);
+            border-radius: 3px;
+            width: 30%;
+        }
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 0.5rem;
+        }
+        .control-btn:hover {
+            color: #FFD700;
+            transform: scale(1.2);
+        }
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFE44D);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #2D1B69;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .playlist {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+        }
+        .playlist h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .playlist-item {
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .playlist-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .playlist-item.active {
+            background: rgba(255, 215, 0, 0.2);
+            border-left: 3px solid #FFD700;
+        }
+        .playlist-item span {
+            color: white;
+        }
+        .playlist-item .song-name {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-player">
+        <div class="player-header">
+            <h1>🎵 Music Player</h1>
+            <p>Anid Simnica - Portfolio Project</p>
+        </div>
+
+        <div class="album-art">🎶</div>
+
+        <div class="song-info">
+            <div class="song-title">Blinding Lights</div>
+            <div class="artist">The Weeknd</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <div class="time-info">
+            <span>1:24</span>
+            <span>3:20</span>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn">⏮️</button>
+            <button class="control-btn play-btn">▶️</button>
+            <button class="control-btn">⏭️</button>
+        </div>
+
+        <div class="playlist">
+            <h3>📀 Playlist</h3>
+            <div class="playlist-item active">
+                <span>▶️</span>
+                <span class="song-name">Blinding Lights</span>
+            </div>
+            <div class="playlist-item">
+                <span>🎵</span>
+                <span class="song-name">Save Your Tears</span>
+            </div>
+            <div class="playlist-item">
+                <span>🎵</span>
+                <span class="song-name">Starboy</span>
+            </div>
+            <div class="playlist-item">
+                <span>🎵</span>
+                <span class="song-name">Die For You</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const playBtn = document.querySelector('.play-btn');
+        const albumArt = document.querySelector('.album-art');
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                this.textContent = '⏸️';
+                albumArt.style.animationPlayState = 'running';
+            } else {
+                this.textContent = '▶️';
+                albumArt.style.animationPlayState = 'paused';
+            }
+        });
+
+        const playlistItems = document.querySelectorAll('.playlist-item');
+        playlistItems.forEach(item => {
+            item.addEventListener('click', function() {
+                playlistItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const songName = this.querySelector('.song-name').textContent;
+                document.querySelector('.song-title').textContent = songName;
+            });
+        });
+    </script>
+</body>
+</html>
